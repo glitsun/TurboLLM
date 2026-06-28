@@ -127,6 +127,8 @@ export interface LoadProfile {
   /** GBNF grammar enforced at startup (--grammar). Empty string = no constraint.
    *  Power-user override for models that should always respond in a fixed format. */
   grammar: string
+  /** Disable memory mapping (llama.cpp --no-mmap). Forces loading model into RAM. */
+  noMmap: boolean
   extraArgs: string[]
   /** llama.cpp --batch-size (-b). Logical batch size for prompt processing. 0 / absent = engine
    *  default (2048). Larger values use more memory but can improve prompt-ingestion speed. */
@@ -251,6 +253,7 @@ export function deriveDefault(m: ModelEntry, sys: SysInfo): LoadProfile {
     gpu: defaultGpu(),
     vllm: defaultVllm(),
     grammar: '',
+    noMmap: false,
     extraArgs: [],
   }
 
@@ -405,6 +408,8 @@ export function profileToArgs(p: LoadProfile, m: ModelEntry, caps: Capabilities,
   if (m.embedding && has('--embeddings')) a.push('--embeddings')
   // Startup GBNF grammar constraint — only emitted when the user has set one.
   if (p.grammar && has('--grammar')) a.push('--grammar', p.grammar)
+  // Disable memory mapping.
+  if (p.noMmap && has('--no-mmap')) a.push('--no-mmap')
   a.push(...p.extraArgs)
   return a
 }

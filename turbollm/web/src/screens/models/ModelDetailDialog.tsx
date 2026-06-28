@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ChevronDown, ExternalLink, Gauge, RotateCcw, Save, X, Zap } from 'lucide-react'
 import { ApiError } from '../../lib/api'
@@ -351,6 +351,12 @@ export function ModelDetailDialog({
                   onChange={(v) => set('kvOffload', v === 'GPU')}
                 />
               </Row>
+              <Toggle
+                label="Disable memory mapping (no-mmap)"
+                hint="llama-server --no-mmap. Forces loading the model into system RAM instead of mapping it."
+                value={draft.noMmap ?? false}
+                onChange={(v) => set('noMmap', v)}
+              />
               <Toggle label="Use Jinja chat template" value={draft.useJinja} onChange={(v) => set('useJinja', v)} />
               {draft.useJinja && (
                 <PathField

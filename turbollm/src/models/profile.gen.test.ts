@@ -256,3 +256,26 @@ test('--grammar gated by engine capability', () => {
 test('deriveDefault grammar is empty string', () => {
   assert.equal(deriveDefault(model(), sys()).grammar, '')
 })
+
+test('noMmap is false by default', () => {
+  assert.equal(deriveDefault(model(), sys()).noMmap, false)
+})
+
+test('--no-mmap not emitted by default', () => {
+  const args = profileToArgs(base(), model(), caps)
+  assert.equal(args.includes('--no-mmap'), false)
+})
+
+test('--no-mmap emitted when noMmap is true', () => {
+  const p = { ...base(), noMmap: true }
+  const args = profileToArgs(p, model(), caps)
+  assert.ok(args.includes('--no-mmap'))
+})
+
+test('--no-mmap gated by engine capability', () => {
+  const capNoMmap = { kvTypes: [], flags: ['--some-other-flag'] }
+  const p = { ...base(), noMmap: true }
+  const args = profileToArgs(p, model(), capNoMmap)
+  assert.equal(args.includes('--no-mmap'), false)
+})
+

@@ -509,6 +509,7 @@ export type LoadProfile = {
   gpu: GpuProfile
   /** vLLM-specific load controls (F-027). Mirrors the daemon's VllmProfile. */
   vllm: VllmProfile
+  noMmap: boolean
   extraArgs: string[]
   /** llama.cpp --batch-size. Prompt processing batch size. 0 / absent = engine default (2048). */
   batchSize?: number
